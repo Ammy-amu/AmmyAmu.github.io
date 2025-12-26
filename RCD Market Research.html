@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retrenchment & Combination Development - Market Research Solutions</title>
+    <style>
+        :root {
+            --color-primary: #1a4d5c;
+            --color-secondary: #2ba89e;
+            --color-accent: #f39c12;
+            --color-light: #f8f9fa;
+            --color-dark: #1f2937;
+            --color-text: #2d3748;
+            --color-border: #e2e8f0;
+            --space-4: 4px;
+            --space-8: 8px;
+            --space-16: 16px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-sm: 6px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--color-text);
+            background: #fff;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: white;
+            border-bottom: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-16) var(--space-24);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+            line-height: 1.2;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            color: var(--color-secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-32);
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: var(--color-secondary);
+            color: white;
+            padding: var(--space-8) var(--space-16);
+            border-radius: var(--radius-base);
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            padding: 100px var(--space-24);
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeInHero 0.8s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: float 15s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-20px) translateX(10px); }
+        }
+
+        @keyframes fadeInHero {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: var(--space-16);
+            line-height: 1.2;
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: var(--space-32);
+            opacity: 0.95;
+            animation: slideInUp 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: var(--space-16);
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeIn 0.6s ease-out 0.4s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .btn-primary {
+            background: var(--color-accent);
+            color: white;
+            padding: 12px 32px;
+            border-radius: var(--radius-base);
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .btn-primary span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--color-primary);
+            padding: 12px 32px;
+            border-radius: var(--radius-base);
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f4f8;
+            transform: translateY(-2px);
+        }
+
+        /* Services Section */
+        .services {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 var(--space-24);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: var(--space-32);
+            color: var(--color-primary);
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-32);
+        }
+
+        .service-card {
+            background: var(--color-light);
+            padding: var(--space-32);
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--color-border);
+            transition: all 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+            animation: fadeInScale 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+            pointer-events: none;
+        }
+
+        .service-card:hover::after {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 20px 40px rgba(26, 77, 92, 0.2);
+            transform: translateY(-12px) scale(1.02);
+            border-color: var(--color-secondary);
+            background: white;
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: var(--space-16);
+            color: var(--color-secondary);
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .service-card:hover .service-icon {
+            transform: rotate(-10deg) scale(1.3) translateY(-5px);
+            animation: bounce 0.6s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: rotate(-10deg) scale(1.3) translateY(-5px); }
+            50% { transform: rotate(-10deg) scale(1.3) translateY(-15px); }
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: var(--space-8);
+            color: var(--color-primary);
+        }
+
+        .service-card p {
+            color: #666;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* Why Us Section */
+        .why-us {
+            background: linear-gradient(135deg, #f8f9fa 0%, white 100%);
+            padding: 80px var(--space-24);
+            margin: 80px 0;
+        }
+
+        .why-us-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-32);
+            align-items: center;
+        }
+
+        .why-us h2 {
+            font-size: 32px;
+            margin-bottom: var(--space-24);
+            color: var(--color-primary);
+        }
+
+        .why-us ul {
+            list-style: none;
+        }
+
+        .why-us li {
+            margin-bottom: var(--space-16);
+            display: flex;
+            gap: var(--space-12);
+            font-size: 16px;
+            animation: slideInLeft 0.5s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .why-us li:before {
+            content: "✓";
+            color: var(--color-secondary);
+            font-weight: bold;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .why-us-image {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            border-radius: var(--radius-lg);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            opacity: 0.9;
+            animation: slideInRight 0.6s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--color-primary);
+            color: white;
+            padding: 60px var(--space-24);
+            margin: 80px 0;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-32);
+            text-align: center;
+        }
+
+        .stat-item {
+            animation: countUp 0.8s ease-out;
+        }
+
+        .stat-item h3 {
+            font-size: 40px;
+            margin-bottom: var(--space-8);
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            font-size: 16px;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Testimonials */
+        .testimonials {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 var(--space-24);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-32);
+        }
+
+        .testimonial-card {
+            background: var(--color-light);
+            padding: var(--space-24);
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--color-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInScale 0.6s ease-out;
+        }
+
+        .testimonial-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+
+        .testimonial-text {
+            margin-bottom: var(--space-16);
+            color: #555;
+            font-style: italic;
+            font-size: 14px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--color-light);
+            padding: 80px var(--space-24);
+            margin: 80px 0;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: var(--space-32);
+            color: var(--color-primary);
+        }
+
+        .contact-info {
+            background: white;
+            padding: var(--space-24);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-32);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-info h3 {
+            color: var(--color-primary);
+            margin-bottom: var(--space-16);
+        }
+
+        .contact-info p {
+            color: var(--color-text);
+            font-size: 16px;
+            margin-bottom: var(--space-8);
+        }
+
+        .contact-info a {
+            color: var(--color-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--color-primary);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-16);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-8);
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: var(--space-12);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            font-family: inherit;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-secondary);
+            box-shadow: 0 0 0 3px rgba(43, 168, 158, 0.1);
+            transform: scale(1.02);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--color-secondary);
+            color: white;
+            padding: var(--space-12);
+            border: none;
+            border-radius: var(--radius-base);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: var(--space-16);
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-16);
+            display: none;
+            border: 1px solid #c3e6cb;
+            animation: slideInDown 0.3s ease-out;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-dark);
+            color: white;
+            padding: 40px var(--space-24);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-24);
+            margin-bottom: var(--space-24);
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-accent);
+            transform: translateY(-2px);
+        }
+
+        .footer-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+
+        .footer-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--color-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: var(--space-16);
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .why-us-content {
+                grid-template-columns: 1fr;
+            }
+
+            .why-us-image {
+                height: 250px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: var(--space-16);
+            }
+
+            .stat-item h3 {
+                font-size: 32px;
+            }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--color-primary);
+            color: white;
+            padding: var(--space-16) var(--space-24);
+            border-radius: var(--radius-base);
+            box-shadow: var(--shadow-lg);
+            animation: slideInRight 0.3s ease-out;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+            border-left: 4px solid white;
+            backdrop-filter: blur(10px);
+            background: rgba(26, 77, 92, 0.95);
+        }
+
+        .toast.success {
+            background: rgba(40, 167, 69, 0.95);
+            border-left-color: #28a745;
+        }
+
+        .toast.error {
+            background: rgba(220, 53, 69, 0.95);
+            border-left-color: #dc3545;
+        }
+
+        .toast.warning {
+            background: rgba(255, 193, 7, 0.95);
+            border-left-color: #ffc107;
+            color: #333;
+        }
+
+        .toast-icon {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Ripple Effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.6);
+            transform: scale(0);
+            animation: ripple-animation 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Gradient Text Animation */
+        .gradient-text {
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Enhanced Form Styling */
+        .form-group input:valid,
+        .form-group textarea:valid {
+            border-color: #28a745;
+            background-color: rgba(40, 167, 69, 0.02);
+        }
+
+        .form-group input:invalid:not(:placeholder-shown),
+        .form-group textarea:invalid:not(:placeholder-shown) {
+            border-color: #dc3545;
+            background-color: rgba(220, 53, 69, 0.02);
+        }
+
+        /* Industry Section */
+        .industry-section {
+            padding: 80px var(--space-24);
+            margin: 80px 0;
+            background: linear-gradient(135deg, rgba(26, 77, 92, 0.05) 0%, rgba(43, 168, 158, 0.05) 100%);
+        }
+
+        .industry-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .industry-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-32);
+            margin-top: var(--space-32);
+        }
+
+        .industry-card {
+            background: white;
+            padding: var(--space-24);
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            animation: fadeInScale 0.6s ease-out;
+        }
+
+        .industry-card:hover {
+            border-color: var(--color-secondary);
+            box-shadow: 0 15px 40px rgba(26, 77, 92, 0.15);
+            transform: translateY(-8px);
+        }
+
+        .industry-card h3 {
+            color: var(--color-primary);
+            font-size: 20px;
+            margin-bottom: var(--space-16);
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+        }
+
+        .industry-card h3::before {
+            content: '▸';
+            color: var(--color-secondary);
+            font-size: 28px;
+        }
+
+        .industry-card p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .industry-card:nth-child(1) { animation-delay: 0s; }
+        .industry-card:nth-child(2) { animation-delay: 0.1s; }
+        .industry-card:nth-child(3) { animation-delay: 0.2s; }
+        .industry-card:nth-child(4) { animation-delay: 0.3s; }
+
+        /* Stagger Animation */
+        .service-card:nth-child(1) { animation-delay: 0s; }
+        .service-card:nth-child(2) { animation-delay: 0.1s; }
+        .service-card:nth-child(3) { animation-delay: 0.2s; }
+        .service-card:nth-child(4) { animation-delay: 0.3s; }
+        .service-card:nth-child(5) { animation-delay: 0.4s; }
+        .service-card:nth-child(6) { animation-delay: 0.5s; }
+
+        .testimonial-card:nth-child(1) { animation-delay: 0s; }
+        .testimonial-card:nth-child(2) { animation-delay: 0.1s; }
+        .testimonial-card:nth-child(3) { animation-delay: 0.2s; }
+
+        /* Smooth Page Transitions */
+        body {
+            transition: background-color 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <a href="#" class="logo" onclick="scrollToTop(); return false;">
+                <span class="logo-icon">📊</span>
+                <span>Retrenchment & Combination Development</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#industry">Industry</a></li>
+                <li><a href="#why-us">About</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="cta-button" onclick="document.getElementById('contact').scrollIntoView(); return false;">Get Started</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Data-Driven Insights for Your Business</h1>
+            <p>Professional market research solutions that transform consumer data into actionable business strategies. Making informed decisions has never been easier.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView(); return false;"><span>Start Your Research</span></button>
+                <button class="btn-secondary" onclick="showDemo()">View Demo</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card" onclick="showServiceDetail(this)">
+                <div class="service-icon">📊</div>
+                <h3>Consumer Research</h3>
+                <p>Deep-dive analysis of consumer behavior, preferences, and purchasing patterns across multiple demographics.</p>
+            </div>
+            <div class="service-card" onclick="showServiceDetail(this)">
+                <div class="service-icon">🔍</div>
+                <h3>Competitive Analysis</h3>
+                <p>Comprehensive market intelligence to understand competitor positioning, strategies, and market opportunities.</p>
+            </div>
+            <div class="service-card" onclick="showServiceDetail(this)">
+                <div class="service-icon">📈</div>
+                <h3>Brand Analytics</h3>
+                <p>Track brand perception, loyalty metrics, and market positioning with advanced analytics and reporting.</p>
+            </div>
+            <div class="service-card" onclick="showServiceDetail(this)">
+                <div class="service-icon">🎯</div>
+                <h3>Market Segmentation</h3>
+                <p>Identify and target high-value customer segments with precision-based market segmentation strategies.</p>
+            </div>
+            <div class="service-card" onclick="showServiceDetail(this)">
+                <div class="service-icon">💡</div>
+                <h3>Innovation Research</h3>
+                <p>Validate new product ideas and business concepts with comprehensive innovation and feasibility testing.</p>
+            </div>
+            <div class="service-card" onclick="showServiceDetail(this)">
+                <div class="service-icon">📞</div>
+                <h3>Survey Solutions</h3>
+                <p>Custom survey design and deployment across multiple channels for reliable market feedback and insights.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="why-us" class="why-us">
+        <div class="why-us-content">
+            <div>
+                <h2>Why Choose Retrenchment & Combination Development?</h2>
+                <ul>
+                    <li>15+ years of industry expertise in market research</li>
+                    <li>Custom research solutions tailored to your business needs</li>
+                    <li>Advanced analytics and AI-powered insights</li>
+                    <li>Dedicated research consultants for your projects</li>
+                    <li>Real-time data dashboards and reporting tools</li>
+                    <li>Industry-leading data security and compliance</li>
+                    <li>Proven track record with 500+ successful projects</li>
+                    <li>Fast turnaround times without compromising quality</li>
+                </ul>
+            </div>
+            <div class="why-us-image">📊 Research</div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <h3 id="stat1">500+</h3>
+                <p>Projects Completed</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="stat2">98%</h3>
+                <p>Client Satisfaction</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="stat3">50M+</h3>
+                <p>Data Points Analyzed</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="stat4">150+</h3>
+                <p>Industry Clients</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Information Section -->
+    <section id="industry" class="industry-section">
+        <div class="industry-container">
+            <h2 class="section-title">About Our Industry</h2>
+            <div class="industry-content">
+                <div class="industry-card">
+                    <h3>Market Research Excellence</h3>
+                    <p>With over 15 years in the market research industry, Retrenchment & Combination Development has become a trusted partner for businesses seeking data-driven insights. Our expertise spans consumer behavior analysis, competitive intelligence, and strategic market positioning across diverse industries.</p>
+                </div>
+                <div class="industry-card">
+                    <h3>Our Company Vision</h3>
+                    <p>We believe that every business decision should be backed by solid data and actionable insights. Retrenchment & Combination Development specializes in transforming raw market data into strategic intelligence that drives business growth, innovation, and competitive advantage.</p>
+                </div>
+                <div class="industry-card">
+                    <h3>Industry Coverage</h3>
+                    <p>We serve clients across technology, FMCG, retail, healthcare, finance, e-commerce, and manufacturing sectors. Our industry-specific research methodologies ensure that insights are not just accurate, but directly applicable to your business context and challenges.</p>
+                </div>
+                <div class="industry-card">
+                    <h3>Our Commitment</h3>
+                    <p>Quality, integrity, and innovation are at the core of everything we do. We combine advanced analytics tools, AI-powered insights, and human expertise to deliver research that goes beyond numbers—providing strategic recommendations that drive real business results.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <h2 class="section-title">Client Testimonials</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card" onclick="showTestimonial(this)">
+                <div class="testimonial-text">"Retrenchment & Combination Development provided exactly what we needed to validate our market expansion strategy. Their insights were invaluable and actionable."</div>
+                <div class="testimonial-author">— Rajesh Sharma, CEO at TechStartup Inc.</div>
+            </div>
+            <div class="testimonial-card" onclick="showTestimonial(this)">
+                <div class="testimonial-text">"The team's professionalism and attention to detail in our consumer research project exceeded expectations. Highly recommended!"</div>
+                <div class="testimonial-author">— Priya Mehta, Marketing Director at GlobalBrand Co.</div>
+            </div>
+            <div class="testimonial-card" onclick="showTestimonial(this)">
+                <div class="testimonial-text">"Excellent analytical capabilities combined with a clear understanding of our market challenges. They delivered insights within timeline."</div>
+                <div class="testimonial-author">— Amit Patel, Business Development Manager at RetailPro</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-container">
+            <h2 class="contact-title">Get In Touch</h2>
+            
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p><strong>Owner:</strong> Ammy Amu</p>
+                <p><strong>Phone:</strong> <a href="tel:+917042241815">+91-7042241815</a></p>
+                <p><strong>Location:</strong> Nāngloi Jāt, Delhi, India</p>
+            </div>
+            
+            <div id="successMessage" class="success-message">
+                ✓ Thank you! Your message has been received. We'll get back to you soon.
+            </div>
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="company">Company Name</label>
+                    <input type="text" id="company" name="company" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#services">Services</a>
+                <a href="#industry">Industry</a>
+                <a href="#why-us">About Us</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#contact">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <p>&copy; 2025 Retrenchment & Combination Development - Market Research Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // DHTML - Dynamic HTML Features
+
+        // 1. Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 2. Form Submission Handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('contactForm');
+            const successMessage = document.getElementById('successMessage');
+            const submitBtn = form.querySelector('.submit-btn');
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const company = document.getElementById('company').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            // Validate
+            if (!name || !email || !company || !message) {
+                showToast('Please fill in all fields', 'error');
+                return;
+            }
+
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading-spinner"></span> Sending...';
+            
+            // Simulate server response
+            setTimeout(() => {
+                successMessage.style.display = 'block';
+                form.reset();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Send Message';
+                showToast('Message sent successfully!', 'success');
+                
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 5000);
+            }, 1500);
+        }
+
+        // 3. Service Card Interaction
+        function showServiceDetail(card) {
+            const title = card.querySelector('h3').textContent;
+            showToast(`Exploring: ${title}`, 'success');
+        }
+
+        // 4. Testimonial Interaction
+        function showTestimonial(card) {
+            const author = card.querySelector('.testimonial-author').textContent;
+            showToast(`Selected: ${author}`, 'success');
+        }
+
+        // 5. Demo Button Handler
+        function showDemo() {
+            showToast('Demo feature coming soon! Contact us for early access.', 'success');
+        }
+
+        // 6. Scroll to Top
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // 7. Toast Notification System
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOutRight 0.3s ease-out forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // 8. Smooth Scrolling for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // 9. Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // 10. Active Navigation Link
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            ['services', 'industry', 'why-us', 'testimonials', 'contact'].forEach(section => {
+                const element = document.getElementById(section);
+                if (element && element.offsetTop <= window.scrollY + 100) {
+                    current = section;
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.style.color = 'var(--color-secondary)';
+                } else {
+                    link.style.color = 'var(--color-text)';
+                }
+            });
+        });
+
+        // 11. Form Focus Effects
+        document.querySelectorAll('input, textarea').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.opacity = '1';
+            });
+        });
+
+        // 12. Dynamic Content Updates
+        function updateStats() {
+            const stats = [
+                { id: 'stat1', value: '500+', label: 'Projects Completed' },
+                { id: 'stat2', value: '98%', label: 'Client Satisfaction' },
+                { id: 'stat3', value: '50M+', label: 'Data Points Analyzed' },
+                { id: 'stat4', value: '150+', label: 'Industry Clients' }
+            ];
+            
+            stats.forEach(stat => {
+                const element = document.getElementById(stat.id);
+                if (element) {
+                    element.textContent = stat.value;
+                }
+            });
+        }
+
+        // 13. Advanced Parallax Effect
+        window.addEventListener('scroll', () => {
+            const parallaxElements = document.querySelectorAll('.why-us-image');
+            parallaxElements.forEach(el => {
+                let scrollPosition = window.pageYOffset;
+                el.style.transform = `translateY(${scrollPosition * 0.5}px)`;
+            });
+        });
+
+        // 14. Service Card Details Modal
+        let currentServiceIndex = 0;
+        const serviceDetails = [
+            { title: 'Consumer Research', details: 'In-depth behavioral analysis with demographic segmentation' },
+            { title: 'Competitive Analysis', details: 'Market positioning intelligence and competitor benchmarking' },
+            { title: 'Brand Analytics', details: 'Real-time brand health monitoring and perception tracking' },
+            { title: 'Market Segmentation', details: 'Advanced segmentation with precision targeting capabilities' },
+            { title: 'Innovation Research', details: 'Product validation and market feasibility assessment' },
+            { title: 'Survey Solutions', details: 'Multi-channel survey deployment and analysis' }
+        ];
+
+        // 15. Form Validation with Enhanced Feedback
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // 16. Counter Animation for Stats
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-item h3');
+            counters.forEach(counter => {
+                const target = counter.textContent;
+                const number = parseInt(target);
+                const increment = number / 50;
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= number) {
+                        counter.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current) + (target.includes('%') ? '%' : target.includes('M') ? 'M+' : '+');
+                    }
+                }, 30);
+            });
+        }
+
+        // 17. Ripple Effect on Buttons
+        function addRippleEffect() {
+            const buttons = document.querySelectorAll('.btn-primary, .submit-btn, .cta-button');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    ripple.classList.add('ripple');
+                    this.appendChild(ripple);
+                });
+            });
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStats();
+            addRippleEffect();
+            
+            // Trigger counter animation when stats section is visible
+            const statsSection = document.querySelector('.stats');
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            });
+            statsObserver.observe(statsSection);
+
+            showToast('✨ Welcome to Retrenchment & Combination Development!', 'success');
+        });
+    </script>
+</body>
+</html>
